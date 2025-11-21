@@ -1,0 +1,40 @@
+# ConfigMap z index.html
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: html-config
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Moja strona</title>
+    </head>
+    <body>
+      <h1>Witaj w Kubernetes!</h1>
+    </body>
+    </html>
+
+---
+# Pod montujący ConfigMap jako plik
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pod
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: html-volume
+          mountPath: /usr/share/nginx/html/index.html
+          subPath: index.html
+  volumes:
+    - name: html-volume
+      configMap:
+        name: html-config
+        items:
+          - key: index.html
+            path: index.html
