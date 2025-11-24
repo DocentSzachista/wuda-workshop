@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-index-config
+  namespace: docent
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Welcome to SzandalaX!</title>
+    </head>
+    <body>
+        <h1>Szandala is here</h1>
+    </body>
+    </html>

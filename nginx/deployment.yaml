@@ -2,10 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: example-deployment
-  labels:
-    app: example
 spec:
-  replicas: 3
+  replicas: 6
   selector:
     matchLabels:
       app: example
@@ -15,7 +13,17 @@ spec:
         app: example
     spec:
       containers:
-        - name: nginx-container
-          image: nginx:latest
+        - name: postgres
+          image: postgres:latest
           ports:
-            - containerPort: 80
+            - containerPort: 834
+          envFrom:
+          - secretRef:
+              name: secret-login-data
+          # env: 
+          # - name: POSTGRES_DB
+          #   value: mydb
+          # - name: POSTGRES_PASSWORD
+          #   value: passwd 
+          # - name: POSTGRES_USER
+          #   value: user

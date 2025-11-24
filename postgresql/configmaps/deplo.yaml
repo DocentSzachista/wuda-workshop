@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  namespace: docent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-gw-test
+  template:
+    metadata:
+      labels:
+        app: nginx-gw-test
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: nginx-index-volume
+              mountPath: /usr/share/nginx/html/index.html
+              subPath: index.html
+      volumes:
+        - name: nginx-index-volume
+          configMap:
+            name: nginx-index-config
+            items:
+              - key: index.html
+                path: index.html
