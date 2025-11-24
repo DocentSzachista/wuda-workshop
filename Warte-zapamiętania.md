@@ -5,13 +5,13 @@ Kubernetes jest otwartoźródłowym systemem służącym do automatyzacji wdraż
 <p style="text-align:justify">
 Pody są podstawowymi jednostkami w Kubernetesie, które reprezentują procesy działające na klastrze. Pod to grupa jednego lub wielu kontenerów, które są współlokowane na tym samym hoście i mogą współdzielić zasoby, takie jak sieć i przestrzeń dyskowa. Kontenery w ramach tego samego Poda są zawsze planowane razem na tym samym węźle i działają w tej samej lokalnej sieci, co pozwala im komunikować się między sobą za pomocą localhost.
 
-![](../images/pod_container_service.jpg)
+![](./images/pod_container_service.jpg)
 
 </p>
 
 ## Jak wygląda architektura w całości
 
-![](../images/Kubernetes-Architecture-Diagram.jpg)
+![](./images/Kubernetes-Architecture-Diagram.jpg)
 
 Po krótce można podzielić Kubernetesa na dwa rodzaje węzłów (ang node):
 - Control plane
